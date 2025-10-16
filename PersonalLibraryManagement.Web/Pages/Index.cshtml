@@ -1,0 +1,85 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Personal Library Management";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron bg-primary text-white rounded p-5 mb-4">
+                <h1 class="display-4">📚 Personal Library Management</h1>
+                <p class="lead">Manage your personal book collection with ease. Add books, organize by authors, and keep track of your reading journey.</p>
+                <hr class="my-4">
+                <p>Get started by exploring your library or adding new books and authors.</p>
+                <div class="d-flex gap-3">
+                    <a class="btn btn-light btn-lg" asp-page="/Books/Index" role="button">📖 View Books</a>
+                    <a class="btn btn-outline-light btn-lg" asp-page="/Authors/Index" role="button">✍️ View Authors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Books Collection</h5>
+                    <p class="card-text">Browse and manage your book collection. Add new books, edit existing ones, and organize your library.</p>
+                    <a asp-page="/Books/Index" class="btn btn-primary">Manage Books</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-edit fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Authors</h5>
+                    <p class="card-text">Manage your favorite authors. Add new authors and see all their books in your collection.</p>
+                    <a asp-page="/Authors/Index" class="btn btn-success">Manage Authors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">🚀 Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a asp-page="/Books/Create" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-plus"></i> Add New Book
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-page="/Authors/Create" class="btn btn-outline-success w-100">
+                                <i class="fas fa-user-plus"></i> Add New Author
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-page="/Books/Index" class="btn btn-outline-info w-100">
+                                <i class="fas fa-search"></i> Search Books
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-page="/Authors/Index" class="btn btn-outline-warning w-100">
+                                <i class="fas fa-list"></i> Browse Authors
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add any JavaScript for the home page here
+    </script>
+}

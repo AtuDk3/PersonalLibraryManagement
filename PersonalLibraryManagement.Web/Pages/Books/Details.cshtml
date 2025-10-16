@@ -1,0 +1,98 @@
+@page
+@model PersonalLibraryManagement.Web.Pages.Books.DetailsModel
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4><i class="fas fa-book"></i> Book Details</h4>
+                    <div class="btn-group" role="group">
+                        <a asp-page="./Edit" asp-route-id="@Model.Book?.Id" class="btn btn-warning">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a asp-page="./Delete" asp-route-id="@Model.Book?.Id" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (Model.Book != null)
+                    {
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h2 class="text-primary">@Model.Book.Title</h2>
+                                <hr>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-sm-3"><strong>Author:</strong></div>
+                                    <div class="col-sm-9">
+                                        <a asp-page="/Authors/Details" asp-route-id="@Model.Book.AuthorId" class="text-decoration-none">
+                                            <i class="fas fa-user"></i> @Model.Book.AuthorName
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                @if (!string.IsNullOrEmpty(Model.Book.ISBN))
+                                {
+                                    <div class="row mb-3">
+                                        <div class="col-sm-3"><strong>ISBN:</strong></div>
+                                        <div class="col-sm-9">
+                                            <code class="bg-light p-2 rounded">@Model.Book.ISBN</code>
+                                        </div>
+                                    </div>
+                                }
+                                
+                                @if (Model.Book.PublicationYear.HasValue)
+                                {
+                                    <div class="row mb-3">
+                                        <div class="col-sm-3"><strong>Publication Year:</strong></div>
+                                        <div class="col-sm-9">
+                                            <span class="badge bg-info">@Model.Book.PublicationYear</span>
+                                        </div>
+                                    </div>
+                                }
+                                
+                                <div class="row mb-3">
+                                    <div class="col-sm-3"><strong>Added to Library:</strong></div>
+                                    <div class="col-sm-9">
+                                        <i class="fas fa-calendar"></i> @Model.Book.CreatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-sm-3"><strong>Last Updated:</strong></div>
+                                    <div class="col-sm-9">
+                                        <i class="fas fa-clock"></i> @Model.Book.UpdatedAt.ToString("MMMM dd, yyyy 'at' h:mm tt")
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-book fa-5x text-muted mb-3"></i>
+                                    <h5>Book Information</h5>
+                                    <p class="text-muted">This book is part of your personal library collection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning" role="alert">
+                            <i class="fas fa-exclamation-triangle"></i> Book not found or could not be loaded.
+                        </div>
+                    }
+                </div>
+                <div class="card-footer">
+                    <a asp-page="./Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Books
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

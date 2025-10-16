@@ -1,0 +1,42 @@
+@page
+@model PersonalLibraryManagement.Web.Pages.Authors.CreateModel
+@{
+    ViewData["Title"] = "Add New Author";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-user-plus"></i> Add New Author</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Author.Name" class="form-label">Author Name *</label>
+                            <input asp-for="Author.Name" class="form-control" placeholder="Enter author name" />
+                            <span asp-validation-for="Author.Name" class="text-danger"></span>
+                            <div class="form-text">Enter the full name of the author</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-page="./Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Authors
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Add Author
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
